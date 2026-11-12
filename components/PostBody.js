@@ -2,11 +2,13 @@ import React from 'react';
 
 /**
  * Renders a post's `body` block list into lightweight, styled markup.
- * Supported block types: { h }, { p }, { list }, { quote }, { note }.
- * Markdown is deliberately NOT auto-rendered — authoring plain JSON keeps
- * the pipeline small, predictable and dependency-free. If you want
- * markdown paragraphs later, swap this for a renderer without changing
- * the data shape: a `{ md: "..." }` block maps naturally onto it.
+ * Supported block types: { h }, { p }, { list }, { quote }, { note },
+ * { img: { src, alt, caption? } } — the img block embeds a partner legal
+ * creative inline (sponsored, rel-attributed inside the figure). Markdown is
+ * deliberately NOT auto-rendered — authoring plain JSON keeps the pipeline
+ * small, predictable and dependency-free. If you want markdown paragraphs
+ * later, swap this for a renderer without changing the data shape: a
+ * `{ md: "..." }` block maps naturally onto it.
  */
 const inline = (text) => (
   text
@@ -73,6 +75,24 @@ export default function PostBody({ blocks }) {
               <strong className="mr-2 text-brand">Note:</strong>
               {inline(block.note)}
             </div>
+          );
+        }
+        if (block.img) {
+          const { src, alt, caption, href } = block.img;
+          return (
+            <figure key={i} className="overflow-hidden rounded-xl border border-line bg-ink-850">
+              <a href={href} target="_blank" rel="sponsored noopener noreferrer" className="group block">
+                <img src={src} alt={alt || ''} className="block h-auto w-full" loading="lazy" />
+              </a>
+              {caption && (
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-fg-faint">
+                  <span>{caption}</span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-brand">
+                    Sponsored
+                  </span>
+                </figcaption>
+              )}
+            </figure>
           );
         }
         return null;

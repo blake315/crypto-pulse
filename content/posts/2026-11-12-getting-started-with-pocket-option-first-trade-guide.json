@@ -1,0 +1,33 @@
+{
+  "id": 1000000008,
+  "slug": "getting-started-with-pocket-option-from-demo-to-first-trade",
+  "title": "Getting Started With Pocket Option: From Free Demo to Your First Trade",
+  "summary": "A step-by-step walkthrough of the Pocket Option onboarding flow — open a demo, learn the dashboard, then place your first trade with confidence.",
+  "category": "insights",
+  "source": "CP Desk",
+  "sentiment": "Neutral",
+  "tags": ["pocket-option", "guide", "beginners"],
+  "date": "2026-11-12T10:00:00Z",
+  "readMinutes": 7,
+  "isPromoted": false,
+  "body": [
+    { "p": "The hardest part of any trading platform is the first ten minutes — you are dropped into a dashboard full of numbers and told to 'just get started.' Pocket Option's onboarding is structured to avoid that. Here is the path most new traders follow, from sign-up to first live trade." },
+    { "h": "Step 1 — Open a free demo account" },
+    { "p": "Registration takes a couple of minutes. The demo account comes pre-loaded with virtual funds, so your first trades cost nothing. Treat it as a sandbox: experiment with different assets, expiries and position sizes before real money is involved." },
+    { "img": { "src": "/ads/pocketoption/100-GP-06-en-1200x628.png", "alt": "Pocket Option — free demo account", "caption": "Start in the free demo, then go live when you're ready", "href": "https://v4.lands-po.com/en/https://po-lp.com/en/054-01/pocket-option/gp/qt/?utm_campaign=871769&utm_source=affiliate&utm_medium=sr&a=qZwG6eeEgdzamB&al=1811841&ac=btest&cid=992045" } },
+    { "h": "Step 2 — Learn the trade ticket" },
+    { "list": [
+      "**Pick an asset** — FX, commodities, indices or crypto, from the top of the screen.",
+      "**Choose a direction** — up (call) or down (put) over your chosen timeframe.",
+      "**Set the expiry** — short expiries move fast; longer ones give the trade room to breathe.",
+      "**Size the position** — start small, well within what you can afford to risk."
+    ] },
+    { "h": "Step 3 — Read the chart, not just the payout" },
+    { "p": "The payout percentage is the flashy number, but the chart tells you whether the setup has edge. Use the built-in indicators and timeframes the same way you would anywhere else: confirm a trend before committing to a direction, and avoid chasing moves that already printed." },
+    { "h": "Step 4 — Go live, carefully" },
+    { "p": "When you move from demo to live, keep the same discipline you practised. Fund a small amount, trade the same setups that worked in the demo, and review losing trades the same way you review winners. The platform's deposit minimums mean you can scale responsibly rather than going all-in on day one." },
+    { "img": { "src": "/ads/pocketoption/066-QT-03-en-1200x628.png", "alt": "Pocket Option — start trading banner", "caption": "Trade 100+ assets on one platform", "href": "https://v4.lands-po.com/en/https://po-lp.com/en/054-01/pocket-option/gp/qt/?utm_campaign=871769&utm_source=affiliate&utm_medium=sr&a=qZwG6eeEgdzamB&al=1811841&ac=btest&cid=992045" } },
+    { "quote": "Demo is not about proving you can win — it's about proving you can follow your own rules." },
+    { "note": "This guide is sponsored educational content. Pocket Option is a partner of this hub; the placement is labelled. Trading involves risk and demo results do not guarantee live performance." }
+  ]
+}

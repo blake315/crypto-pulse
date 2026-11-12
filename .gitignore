@@ -26,3 +26,4 @@ yarn-error.log*
 
 # raw brand-material source (deployed copies live in public/ads)
 content/olymptrade/
+content/pocketoption/

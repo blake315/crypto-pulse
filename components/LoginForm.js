@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-export default function LoginForm() {
+export default function LoginForm({ wide = false }) {
   const [error, setError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
@@ -21,7 +21,11 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-line bg-ink-850/72 p-6 shadow-card sm:p-8">
+    <div
+      className={`mx-auto w-full rounded-2xl border border-line bg-ink-850/72 p-6 shadow-card sm:p-8 ${
+        wide ? 'max-w-none' : 'max-w-md'
+      }`}
+    >
       <div className="flex items-center gap-2">
         <span className="glow-dot h-2.5 w-2.5 rounded-full bg-brand shadow-glow" />
         <span className="text-sm font-semibold uppercase tracking-[0.16em] text-fg-muted">
