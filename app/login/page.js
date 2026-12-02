@@ -1,129 +1,65 @@
-import LoginForm from '@/components/LoginForm';
-import { OLYMPTRADE_URL, POCKETOPTION_URL } from '@/lib/partners';
+import AuthPanel from '@/components/AuthPanel';
 
 export const metadata = {
   title: 'Sign in',
-  description: 'Sign in to Crypto Pulse to keep reading the market briefs.',
+  description: 'Sign in or create a Crypto Pulse account to keep reading the market briefs.',
 };
 
-const PROMO_BANNER = '/ads/olymptrade/hero-1920x1080.png';
-const PROMO_VIDEO = '/ads/olymptrade/promo-video-1080x1080.mp4';
+/* Pocket Option's lead creative doubles as the page background. */
+const PO_BACKGROUND = '/ads/pocketoption/066-QT-03-en-1200x628.png';
 
-/** Two partner cards are shown side by side, so both brands get equal
- *  placement on the entry page. Each card keeps the same anatomy: header
- *  with a Sponsored chip, a linked creative, a blurb + CTA, and a risk note. */
-function PartnerCard({ name, href, media, blurb, cta, alt }) {
-  return (
-    <aside className="overflow-hidden rounded-xl border border-line bg-ink-850" aria-label={`Sponsored: ${name}`}>
-      <div className="flex items-center justify-between gap-2 border-b border-line/60 px-4 py-3">
-        <h2 className="text-sm font-bold tracking-tight text-fg">{name}</h2>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand">
-          Sponsored
-        </span>
-      </div>
-      {media}
-      <div className="p-4">
-        <p className="text-sm leading-relaxed text-fg-muted">{blurb}</p>
-        <a
-          href={href}
-          target="_blank"
-          rel="sponsored noopener noreferrer"
-          className="mt-3 inline-flex w-full items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-bold text-ink-950 transition-transform hover:scale-[1.02]"
-        >
-          {cta}
-        </a>
-        <p className="mt-2 text-center text-[11px] leading-relaxed text-fg-faint">
-          Trading involves risk. This is a paid promotion, not financial advice.
-        </p>
-      </div>
-    </aside>
-  );
-}
+const FEATURES = [
+  'Daily market briefs across 3 curated categories',
+  'Exchange intel & clearly-labelled partner promos',
+  'No credit card — one click through the gate',
+];
 
 export default function LoginPage() {
   return (
-    <div className="mx-auto flex min-h-[70vh] w-full max-w-6xl flex-col gap-8">
-      {/* Account input on top, full width — spans the same width as the two
-          partner cards side by side below. */}
-      <div className="w-full">
-        <LoginForm wide />
+    <>
+      {/* Pocket Option creative as the page background, lightly dimmed so text stays readable. */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+        <img
+          src={PO_BACKGROUND}
+          alt=""
+          className="h-full w-full bg-ink-950 object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink-950/60 via-ink-950/15 to-ink-950/60" />
       </div>
 
-      {/* Two partner cards (Olymp Trade + Pocket Option) side by side. */}
-      <div className="grid w-full items-stretch gap-6 md:grid-cols-2">
-        <PartnerCard
-          name="Olymp Trade"
-          href={OLYMPTRADE_URL}
-          media={
-            <a href={OLYMPTRADE_URL} target="_blank" rel="sponsored noopener noreferrer" className="group block">
-              <video
-                className="block aspect-square w-full bg-ink-950 object-cover"
-                src={PROMO_VIDEO}
-                muted
-                autoPlay
-                loop
-                playsInline
-                preload="metadata"
-              />
-            </a>
-          }
-          blurb="See how traders spot moves with Olymp Trade — practice on a free demo before trading live."
-          cta="Start trading"
-        />
+      {/* Two columns — description + account panel — horizontally, centred, and
+          sized so everything fits the viewport without scrolling. */}
+      <div className="relative mx-auto flex min-h-[calc(100dvh-5rem)] max-w-6xl items-center">
+        <div className="grid w-full items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+          <section className="flex h-full flex-col justify-center rounded-2xl border border-white/10 bg-ink-900/50 p-7 shadow-card backdrop-blur-xl sm:p-9">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+              Crypto Pulse · Members
+            </p>
+            <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-fg sm:text-4xl">
+              Track the market.
+              <br />
+              <span className="text-brand">Trade smarter.</span>
+            </h1>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-fg-muted">
+              One free account keeps the whole hub open — market briefs, exchange intel
+              and breaking crypto news, every day.
+            </p>
 
-        <PartnerCard
-          name="Pocket Option"
-          href={POCKETOPTION_URL}
-          media={
-            <a href={POCKETOPTION_URL} target="_blank" rel="sponsored noopener noreferrer" className="group block">
-              <img
-                src="/ads/pocketoption/066-QT-03-en-1200x628.png"
-                alt="Pocket Option — start trading banner"
-                className="block aspect-square w-full bg-ink-950 object-cover"
-                loading="lazy"
-              />
-            </a>
-          }
-          blurb="Trade 100+ assets on Pocket Option with fast payouts — open a free demo account and practice before going live."
-          cta="Open account"
-        />
-      </div>
+            <ul className="mt-6 space-y-3">
+              {FEATURES.map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5 text-sm text-fg-muted">
+                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </section>
 
-      {/* Below — larger promo banner strip, both brands side by side */}
-      <div className="grid w-full gap-6 md:grid-cols-2">
-        <PartnerCard
-          name="Olymp Trade"
-          href={OLYMPTRADE_URL}
-          media={
-            <a href={OLYMPTRADE_URL} target="_blank" rel="sponsored noopener noreferrer" className="group block">
-              <img
-                src={PROMO_BANNER}
-                alt="Olymp Trade — start trading banner"
-                className="block h-auto w-full"
-                loading="lazy"
-              />
-            </a>
-          }
-          blurb="Trade 200+ assets on one platform."
-          cta="Start trading"
-        />
-        <PartnerCard
-          name="Pocket Option"
-          href={POCKETOPTION_URL}
-          media={
-            <a href={POCKETOPTION_URL} target="_blank" rel="sponsored noopener noreferrer" className="group block">
-              <img
-                src="/ads/pocketoption/100-GP-06-en-1200x628.png"
-                alt="Pocket Option — start trading banner"
-                className="block h-auto w-full"
-                loading="lazy"
-              />
-            </a>
-          }
-          blurb="Fast payouts & a free demo account."
-          cta="Start trading"
-        />
+          <section className="h-full">
+            <AuthPanel />
+          </section>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
