@@ -341,9 +341,6 @@ export default function AuthPanel() {
               </>
             )}
           </p>
-          <p className="text-[11px] leading-relaxed text-fg-faint">
-            Demo build: registrations are stored in this browser and await owner approval.
-          </p>
         </div>
 
         <div className="flex-1" aria-hidden="true" />
